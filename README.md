@@ -11,7 +11,6 @@
 - [API Endpoints](#api-endpoints)
 - [Data Models](#data-models)
 - [Getting Started](#getting-started)
-- [Known Issues & Bug Fixes](#known-issues--bug-fixes)
 - [Design Questions](#design-questions)
 
 ---
@@ -142,25 +141,6 @@ FastAPI auto-generates docs at:
 - **Swagger UI:** `http://localhost:8000/docs`
 - **ReDoc:** `http://localhost:8000/redoc`
 
----
-
-## 🐛 Known Issues & Bug Fixes
-
-One bug was identified in the current codebase:
-
-**`/usage-summary` — Typo causing `NameError`**
-
-In the `agent_usage_summary` function, `usits` is referenced instead of `units`:
-
-```python
-# ❌ Bug
-summary[target] += usits
-
-# ✅ Fix
-summary[target] += units
-```
-
-Additionally, `import re` is duplicated at the top of the file — one of those lines can be safely removed.
 
 ---
 
